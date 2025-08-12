@@ -418,7 +418,7 @@ body {
 
 #footer #connect a, #nitty a{
     font-size: 17px;
-    color: #000;
+    color: #fff;
     text-decoration: none;
     font-weight: 500;
 }
@@ -445,7 +445,7 @@ body {
 #footer #logo #copyright a{
     padding: 0 20px;
     text-decoration: none;
-    color: #000;
+    color: #fff;
     opacity: 0.5;
 }
 
@@ -467,6 +467,21 @@ body {
 #page5 #footer-info p{
     font-size: 18px;
     line-height: 25px;
+}
+
+#page5 #logo img{
+    /* transform: rotate(360deg); */
+
+    animation: rotateInfinite 5s linear infinite;
+
+}
+@keyframes rotateInfinite {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
 }
 
 @media (max-width: 600px) {
