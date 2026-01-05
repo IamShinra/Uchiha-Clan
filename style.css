@@ -8,7 +8,6 @@
 
 *::selection {
     color: white;
-    /* background-color: black; */
         background-color: #D00000;
 }
 
@@ -19,14 +18,14 @@ body {
 }
 
 body {
-    /* background-color: #D00000; */
+
     background-color: black;
     color: white;
 }
 
 #nav {
     width: 100%;
-    /* background-color: burlywood; */
+
     position: fixed;
     z-index: 99;
     padding: 25px;
@@ -35,14 +34,29 @@ body {
     justify-content: space-between;
 }
 
-#nav-part1 {
-    /* background: red; */
+/* #nav-part1 {
+  
     height: 82px;
     overflow: hidden;
 }
 
 #nav-part1 svg {
     display: block;
+} */
+
+#nav-part1 {
+    height: 82px;
+    width: 106px; /* Same width as original SVG */
+    overflow: hidden;
+    position: relative;
+}
+
+#nav-part1 video {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: 8px; /* Optional: add some rounding */
 }
 
 #nav #nav-part2 {
@@ -94,6 +108,12 @@ body {
     padding: 0 1vw;
     padding-top: 28vh;
 }
+/* 
+.scroll-spacer {
+    height: 300vh; 
+
+}
+ */
 
 #page1 h1 {
     font-size: 15.8vw;
@@ -101,12 +121,76 @@ body {
     text-transform: uppercase;
     line-height: 14vw;
     letter-spacing: -8px;
+    opacity: 1;
+}
+
+/* FIX FOR LOCOMOTIVE SCROLL TEXT ISSUE */
+#page1 h1 {
+    opacity: 1 !important;
+    color: #ffffff !important;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.9) !important;
+    mix-blend-mode: normal !important;
+    -webkit-font-smoothing: antialiased !important;
+    position: relative;
+    z-index: 1000;
+    will-change: transform;
+    transform: translateZ(0);
+    backface-visibility: hidden;
+}
+
+/* Fix Locomotive Scroll 3D transform issues */
+[data-scroll-container] {
+    perspective: none !important;
+}
+
+#page1 {
+    transform-style: flat !important;
+    perspective: none !important;
+    position: relative;
+    z-index: 2;
+}
+
+/* Ensure video containers render properly */
+#video-container {
+    position: relative;
+    z-index: 1;
+}
+
+/* Fix for any parent elements */
+#main {
+    background-color: transparent;
+    position: relative;
+}
+
+/* Add a subtle background to ensure text visibility */
+#page1::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, 
+        rgba(0,0,0,0.3) 0%, 
+        rgba(0,0,0,0.1) 50%,
+        transparent 100%);
+    z-index: 1;
+    pointer-events: none;
+}
+
+#page1 h1 {
+    position: relative;
+    z-index: 2;
+}
+
+/* Optional: Add this to debug - will show red outline around problematic elements */
+.debug-transform * {
+    outline: 1px solid red;
 }
 
 #video-container {
     height: 100vh;
     width: 100%;
-    /* background-color: gray; */
     margin-top: 1vw;
     position: relative;
 }
@@ -130,6 +214,29 @@ body {
     scale: 0;
 }
 
+/* Add to your style.css */
+video {
+    transition: opacity 0.8s ease;
+}
+
+video:not(.video-loaded) {
+    opacity: 0;
+}
+
+video.video-loaded {
+    opacity: 1;
+}
+
+/* Optional: Add loading indicator */
+#video-container {
+    position: relative;
+}
+
+#video-container video.video-loaded ~ #video-container::before {
+    opacity: 0;
+    pointer-events: none;
+}
+
 #page2 {
     min-height: 100vh;
     width: 100%;
@@ -143,7 +250,6 @@ body {
 #page2 .elem {
     height: 100%;
     width: 31%;
-    /* background-color: red; */
     overflow: hidden;
     position: relative;
     display: flex;
@@ -496,18 +602,17 @@ body {
         justify-content: space-between;
     }
 
+@media (max-width: 600px) {
     #nav-part1 {
-        /* background: red; */
         height: 67px;
-        overflow: hidden;
+        width: 80px; /* Adjusted for mobile */
     }
-
-    #nav-part1 svg {
-        display: block;
+    
+    #nav-part1 video {
         height: 67px;
         width: 80px;
     }
-
+}
     #nav #svg2 {
         height: 40px;
         margin-left: -20px;
